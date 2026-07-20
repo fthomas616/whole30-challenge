@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Whole30 Team Challenge — Preview</title>
+<style>
+  :root {
+    --bg: #f8faf9;
+    --bg-glow: #dcfce7;
+    --card: rgba(255, 255, 255, 0.82);
+    --card-solid: #ffffff;
+    --border: #e2e8f0;
+    --ink: #0f172a;
+    --ink-soft: #475569;
+    --ink-faint: #94a3b8;
+    --tile: #f1f5f9;
+    --brand-50: #f0fdf4;
+    --brand-100: #dcfce7;
+    --brand-500: #22c55e;
+    --brand-600: #16a34a;
+    --brand-700: #15803d;
+    --brand-ink: #14532d;
+    --rose-100: #ffe4e6;
+    --rose-400: #fb7185;
+    --rose-500: #f43f5e;
+    --rose-ink: #881337;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --bg-glow: #0f2a1a;
+      --card: rgba(21, 30, 48, 0.72);
+      --card-solid: #131a2a;
+      --border: #26324a;
+      --ink: #f1f5f9;
+      --ink-soft: #a3b0c2;
+      --ink-faint: #64748b;
+      --tile: #1a2334;
+      --brand-50: #0f2a1a;
+      --brand-100: #14361f;
+      --brand-ink: #bbf7d0;
+      --rose-100: #3f1622;
+      --rose-ink: #fecdd3;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f8faf9; --bg-glow: #dcfce7; --card: rgba(255,255,255,0.82); --card-solid:#fff;
+    --border:#e2e8f0; --ink:#0f172a; --ink-soft:#475569; --ink-faint:#94a3b8; --tile:#f1f5f9;
+    --brand-50:#f0fdf4; --brand-100:#dcfce7; --brand-ink:#14532d; --rose-100:#ffe4e6; --rose-ink:#881337;
+    --shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.05);
+  }
+  :root[data-theme="dark"] {
+    --bg:#0b1120; --bg-glow:#0f2a1a; --card:rgba(21,30,48,.72); --card-solid:#131a2a;
+    --border:#26324a; --ink:#f1f5f9; --ink-soft:#a3b0c2; --ink-faint:#64748b; --tile:#1a2334;
+    --brand-50:#0f2a1a; --brand-100:#14361f; --brand-ink:#bbf7d0; --rose-100:#3f1622; --rose-ink:#fecdd3;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.4);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 520px at 50% -12%, var(--bg-glow) 0%, transparent 62%),
+      var(--bg);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 40px 20px 64px; }
+
+  header { text-align: center; margin-bottom: 20px; }
+  .logo { font-size: 46px; line-height: 1; }
+  h1 {
+    font-size: clamp(28px, 5vw, 38px); font-weight: 800; letter-spacing: -0.02em;
+    margin: 6px 0 6px; text-wrap: balance;
+  }
+  .tagline { color: var(--ink-soft); margin: 0; }
+  .meta { color: var(--ink-faint); font-size: 12px; margin-top: 6px; }
+
+  .notice {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: var(--brand-50); border: 1px solid var(--brand-100); color: var(--brand-ink);
+    border-radius: 14px; padding: 12px 14px; font-size: 13px; margin: 18px 0 28px;
+  }
+  .notice b { font-weight: 700; }
+
+  section { margin-bottom: 40px; }
+  h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 16px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+    padding: 22px; box-shadow: var(--shadow); backdrop-filter: blur(6px);
+  }
+
+  .tracker-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .who { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 50px; height: 50px; border-radius: 16px; background: var(--brand-50);
+    display: flex; align-items: center; justify-content: center; font-size: 26px;
+  }
+  .who h3 { margin: 0; font-size: 19px; font-weight: 700; }
+  .who p { margin: 2px 0 0; font-size: 13px; color: var(--ink-faint); }
+  .ghost { background: none; border: none; color: var(--ink-faint); font-size: 12px; cursor: pointer; }
+  .ghost:hover { color: var(--ink-soft); text-decoration: underline; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+  .tile { background: var(--tile); border-radius: 14px; padding: 12px; text-align: center; }
+  .tile .v { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .tile .l { font-size: 11px; color: var(--ink-faint); margin-top: 2px; }
+
+  .bar { height: 10px; width: 100%; background: var(--tile); border-radius: 999px; overflow: hidden; margin-top: 16px; }
+  .bar > span { display: block; height: 100%; background: var(--brand-500); border-radius: 999px; transition: width .35s ease; }
+
+  .today {
+    margin-top: 18px; background: var(--tile); border-radius: 14px; padding: 14px;
+  }
+  .today p { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+  .today .row { display: flex; gap: 8px; }
+  .btn {
+    flex: 1; border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 700;
+    cursor: pointer; border: 1px solid; background: var(--card-solid); transition: all .15s ease;
+  }
+  .btn.good { border-color: var(--brand-100); color: var(--brand-700); }
+  .btn.good:hover { background: var(--brand-50); }
+  .btn.good.on { background: var(--brand-500); border-color: var(--brand-500); color: #fff; }
+  .btn.bad { border-color: var(--rose-100); color: var(--rose-500); }
+  .btn.bad:hover { background: var(--rose-100); }
+  .btn.bad.on { background: var(--rose-500); border-color: var(--rose-500); color: #fff; }
+
+  .cal-label { margin: 22px 0 8px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+  .cal-label span { font-weight: 400; color: var(--ink-faint); }
+  .cal { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 520px) { .cal { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .cell {
+    min-width: 0;
+    aspect-ratio: 1; border: none; border-radius: 10px; font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    font-variant-numeric: tabular-nums; transition: transform .1s ease, background .15s ease;
+    background: var(--tile); color: var(--ink-soft);
+  }
+  .cell:hover:not(:disabled) { transform: translateY(-1px); }
+  .cell.compliant { background: var(--brand-500); color: #fff; }
+  .cell.slip { background: var(--rose-400); color: #fff; }
+  .cell.today { box-shadow: 0 0 0 2px var(--brand-500), 0 0 0 4px var(--card-solid); }
+  .cell.future { opacity: .45; cursor: not-allowed; }
+  .cell:disabled { cursor: not-allowed; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; font-size: 12px; color: var(--ink-faint); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+
+  .live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--brand-700); margin-left: 8px; vertical-align: middle; }
+  .dot { position: relative; width: 8px; height: 8px; }
+  .dot::before { content: ""; position: absolute; inset: 0; border-radius: 999px; background: var(--brand-500); }
+  .dot::after { content: ""; position: absolute; inset: 0; border-radius: 999px; background: var(--brand-500); opacity: .75; animation: ping 1.4s cubic-bezier(0,0,.2,1) infinite; }
+  @keyframes ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
+
+  ol.board { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .rowc {
+    display: flex; align-items: center; gap: 12px; padding: 14px;
+    border: 1px solid var(--border); border-radius: 18px; background: var(--card);
+  }
+  .rowc.me { border-color: var(--brand-500); background: var(--brand-50); }
+  .rowc.flash { animation: rowflash 1.2s ease-out; }
+  @keyframes rowflash { 0% { background: rgba(34,197,94,.28); } 100% { } }
+  .rank { width: 30px; text-align: center; font-size: 18px; font-weight: 800; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+  .r-av { width: 40px; height: 40px; border-radius: 12px; background: var(--card-solid); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .r-main { flex: 1; min-width: 0; }
+  .r-name { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .r-name .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .youtag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; background: var(--brand-100); color: var(--brand-700); border-radius: 999px; padding: 2px 7px; }
+  .minibar { height: 6px; width: 100%; background: var(--tile); border-radius: 999px; overflow: hidden; margin-top: 7px; }
+  .minibar > span { display: block; height: 100%; background: var(--brand-500); border-radius: 999px; transition: width .35s ease; }
+  .r-stat { text-align: right; min-width: 42px; }
+  .r-stat .v { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .r-stat .l { font-size: 10px; color: var(--ink-faint); }
+  .r-streak { text-align: right; min-width: 48px; }
+  @media (max-width: 360px) { .r-streak { display: none; } }
+
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 640px) { .rules { grid-template-columns: 1fr; } }
+  .panel { border-radius: 18px; padding: 18px; }
+  .panel.no { background: color-mix(in srgb, var(--rose-100) 55%, transparent); border: 1px solid var(--rose-100); }
+  .panel.yes { background: color-mix(in srgb, var(--brand-50) 80%, transparent); border: 1px solid var(--brand-100); }
+  .panel h4 { margin: 0 0 12px; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .panel.no h4 { color: var(--rose-ink); }
+  .panel.yes h4 { color: var(--brand-ink); }
+  .panel ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .panel li { display: flex; gap: 10px; }
+  .panel .ic { font-size: 18px; line-height: 1.2; }
+  .panel .t { font-weight: 600; font-size: 14px; }
+  .panel .d { font-size: 12.5px; color: var(--ink-soft); }
+  .slipnote { margin-top: 14px; background: var(--card-solid); border-radius: 12px; padding: 10px 12px; font-size: 12px; color: var(--ink-soft); }
+
+  footer { text-align: center; font-size: 12px; color: var(--ink-faint); border-top: 1px solid var(--border); padding-top: 22px; margin-top: 8px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dot::after { animation: none; }
+    .rowc.flash { animation: none; }
+    * { transition: none !important; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="logo">🥑</div>
+    <h1>Whole30 Team Challenge</h1>
+    <p class="tagline">30 days, real food, together. Check in daily and climb the board.</p>
+    <p class="meta" id="meta">6 people in · live</p>
+  </header>
+
+  <div class="notice">
+    <span>👀</span>
+    <div><b>Interactive preview.</b> This shows the real interface with sample coworkers so you can click around. Tap your calendar days and the check-in buttons — the leaderboard re-ranks live. The deployed app syncs everyone's real data via Supabase.</div>
+  </div>
+
+  <section>
+    <div class="card" id="tracker">
+      <div class="tracker-head">
+        <div class="who">
+          <div class="avatar">🔥</div>
+          <div>
+            <h3>Frank T.</h3>
+            <p id="daylabel">Day 15 of 30</p>
+          </div>
+        </div>
+        <button class="ghost">Not you?</button>
+      </div>
+
+      <div class="stats">
+        <div class="tile"><div class="v" id="s-comp">13/30</div><div class="l">Compliant days</div></div>
+        <div class="tile"><div class="v" id="s-streak">6 🔥</div><div class="l">Current streak</div></div>
+        <div class="tile"><div class="v" id="s-best">6</div><div class="l">Best streak</div></div>
+      </div>
+
+      <div class="bar"><span id="s-bar" style="width:43%"></span></div>
+
+      <div class="today">
+        <p>How did today go?</p>
+        <div class="row">
+          <button class="btn good" id="b-good" onclick="setToday('compliant')">✅ Stayed compliant</button>
+          <button class="btn bad" id="b-bad" onclick="setToday('slip')">✗ Had a slip</button>
+        </div>
+      </div>
+
+      <p class="cal-label">Your 30 days <span>— tap a day to change it</span></p>
+      <div class="cal" id="cal"></div>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--brand-500)"></i> Compliant</span>
+        <span><i class="swatch" style="background:var(--rose-400)"></i> Slip</span>
+        <span><i class="swatch" style="background:var(--tile)"></i> Not logged</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🏆 Leaderboard <span class="live"><span class="dot"></span> live</span></h2>
+    <ol class="board" id="board"></ol>
+  </section>
+
+  <section>
+    <h2>The rules</h2>
+    <div class="rules">
+      <div class="panel no">
+        <h4>🚫 Skip for 30 days</h4>
+        <ul>
+          <li><span class="ic">🚫</span><div><div class="t">No added sugar</div><div class="d">Real or artificial — no honey, maple, agave, stevia.</div></div></li>
+          <li><span class="ic">🍷</span><div><div class="t">No alcohol</div><div class="d">Not even for cooking.</div></div></li>
+          <li><span class="ic">🌾</span><div><div class="t">No grains</div><div class="d">Wheat, rice, oats, corn, quinoa.</div></div></li>
+          <li><span class="ic">🫘</span><div><div class="t">No legumes</div><div class="d">Beans, lentils, peanuts, soy.</div></div></li>
+          <li><span class="ic">🧀</span><div><div class="t">No dairy</div><div class="d">Milk, cheese, yogurt, butter. (Ghee is OK.)</div></div></li>
+          <li><span class="ic">🧁</span><div><div class="t">No baked goods or treats</div><div class="d">Don't recreate junk food with compliant ingredients.</div></div></li>
+        </ul>
+      </div>
+      <div class="panel yes">
+        <h4>✅ Enjoy freely</h4>
+        <ul>
+          <li><span class="ic">🥩</span><div><div class="t">Meat, seafood &amp; eggs</div><div class="d">Quality proteins at every meal.</div></div></li>
+          <li><span class="ic">🥦</span><div><div class="t">Vegetables</div><div class="d">Loads of them, all colors.</div></div></li>
+          <li><span class="ic">🍓</span><div><div class="t">Fruit</div><div class="d">In moderation.</div></div></li>
+          <li><span class="ic">🥑</span><div><div class="t">Natural fats</div><div class="d">Avocado, olive oil, coconut, nuts &amp; seeds.</div></div></li>
+          <li><span class="ic">🌿</span><div><div class="t">Herbs, spices &amp; seasonings</div><div class="d">Flavor without the junk.</div></div></li>
+        </ul>
+        <div class="slipnote">💡 Officially, one slip means restarting at Day 1 — but this tracker just marks the day so your group decides how strict to be.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Made for the crew · Not affiliated with the official Whole30® program.</footer>
+</div>
+
+<script>
+  const LEN = 30;
+  const TODAY = 15; // Frank is on day 15 of his 30
+
+  // Frank's logged days (1..14). Day 8 was a slip.
+  const status = {};
+  for (let d = 1; d <= 14; d++) status[d] = (d === 8) ? 'slip' : 'compliant';
+
+  const others = [
+    { name: 'Priya',  emoji: '🥦', comp: 21, streak: 12, best: 14 },
+    { name: 'Marcus', emoji: '🥩', comp: 19, streak: 19, best: 19 },
+    { name: 'Dana',   emoji: '🍓', comp: 12, streak: 3,  best: 8  },
+    { name: 'Sam',    emoji: '🥑', comp: 9,  streak: 0,  best: 6  },
+    { name: 'Wei',    emoji: '🐟', comp: 6,  streak: 6,  best: 6  },
+  ];
+
+  function youStats() {
+    let comp = 0, best = 0, run = 0;
+    for (let d = 1; d <= LEN; d++) {
+      if (status[d] === 'compliant') { comp++; run++; best = Math.max(best, run); }
+      else run = 0;
+    }
+    // current streak: walk back from today (grace if today unlogged)
+    let cur = 0, day = TODAY;
+    if (status[day] !== 'compliant') day--;
+    while (day >= 1 && status[day] === 'compliant') { cur++; day--; }
+    return { comp, best, streak: cur };
+  }
+
+  function renderTracker() {
+    const s = youStats();
+    document.getElementById('s-comp').textContent = s.comp + '/30';
+    document.getElementById('s-streak').textContent = s.streak + ' 🔥';
+    document.getElementById('s-best').textContent = s.best;
+    document.getElementById('s-bar').style.width = Math.round(s.comp / LEN * 100) + '%';
+    document.getElementById('b-good').classList.toggle('on', status[TODAY] === 'compliant');
+    document.getElementById('b-bad').classList.toggle('on', status[TODAY] === 'slip');
+
+    const cal = document.getElementById('cal');
+    cal.innerHTML = '';
+    for (let d = 1; d <= LEN; d++) {
+      const b = document.createElement('button');
+      b.className = 'cell';
+      b.textContent = d;
+      if (d > TODAY) { b.classList.add('future'); b.disabled = true; }
+      if (d === TODAY) b.classList.add('today');
+      if (status[d] === 'compliant') b.classList.add('compliant');
+      if (status[d] === 'slip') b.classList.add('slip');
+      if (d <= TODAY) b.onclick = () => cycle(d);
+      cal.appendChild(b);
+    }
+  }
+
+  function cycle(d) {
+    const cur = status[d];
+    status[d] = cur === undefined ? 'compliant' : cur === 'compliant' ? 'slip' : undefined;
+    if (status[d] === undefined) delete status[d];
+    renderAll('you');
+  }
+  function setToday(v) {
+    status[TODAY] = (status[TODAY] === v) ? undefined : v;
+    if (status[TODAY] === undefined) delete status[TODAY];
+    renderAll('you');
+  }
+
+  function renderBoard(flashName) {
+    const s = youStats();
+    const rows = [
+      ...others.map(o => ({ ...o, me: false })),
+      { name: 'Frank T.', emoji: '🔥', comp: s.comp, streak: s.streak, best: s.best, me: true },
+    ].sort((a, b) => b.comp - a.comp || b.streak - a.streak || b.best - a.best);
+
+    const board = document.getElementById('board');
+    board.innerHTML = '';
+    rows.forEach((r, i) => {
+      const li = document.createElement('li');
+      li.className = 'rowc' + (r.me ? ' me' : '') + (flashName === r.name ? ' flash' : '');
+      const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1);
+      const done = r.comp >= LEN ? ' 🏅' : '';
+      li.innerHTML =
+        '<div class="rank">' + medal + '</div>' +
+        '<div class="r-av">' + r.emoji + '</div>' +
+        '<div class="r-main">' +
+          '<div class="r-name"><span class="nm">' + r.name + '</span>' +
+            (r.me ? '<span class="youtag">you</span>' : '') + done + '</div>' +
+          '<div class="minibar"><span style="width:' + Math.round(r.comp / LEN * 100) + '%"></span></div>' +
+        '</div>' +
+        '<div class="r-stat"><div class="v">' + r.comp + '</div><div class="l">days</div></div>' +
+        '<div class="r-streak"><div class="v">' + r.streak + '🔥</div><div class="l">streak</div></div>';
+      board.appendChild(li);
+    });
+  }
+
+  function renderAll(flashName) {
+    renderTracker();
+    renderBoard(flashName);
+  }
+
+  renderAll();
+
+  // Simulate the "live" board: every so often a coworker logs another day.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setInterval(() => {
+    const pool = others.filter(o => o.comp < LEN);
+    if (!pool.length) return;
+    const who = pool[Math.floor(Math.random() * pool.length)];
+    who.comp += 1;
+    who.streak += 1;
+    who.best = Math.max(who.best, who.streak);
+    renderBoard(reduce ? null : who.name);
+  }, 7000);
+</script>
+</body>
+</html>
