@@ -5,6 +5,11 @@ import { Chrome } from "@/components/Chrome";
 export const metadata: Metadata = {
   title: "Whole30 Challenge",
   description: "A group Whole30 food challenge tracker with a live leaderboard.",
+  appleWebApp: {
+    capable: true,
+    title: "Whole30",
+    statusBarStyle: "default",
+  },
 };
 
 // Mobile-first: fit large phones (iPhone Pro Max, Galaxy S25 Ultra) edge to edge.

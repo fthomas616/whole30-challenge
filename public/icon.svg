@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="108" fill="#15803d"/>
+  <!-- floret cluster -->
+  <circle cx="256" cy="175" r="85" fill="#4ade80"/>
+  <circle cx="178" cy="212" r="75" fill="#4ade80"/>
+  <circle cx="334" cy="212" r="75" fill="#4ade80"/>
+  <!-- inner shading -->
+  <circle cx="256" cy="163" r="58" fill="#22c55e"/>
+  <circle cx="182" cy="200" r="50" fill="#22c55e"/>
+  <circle cx="330" cy="200" r="50" fill="#22c55e"/>
+  <!-- stem -->
+  <rect x="226" y="272" width="60" height="142" rx="18" fill="#86efac"/>
+  <rect x="208" y="392" width="96" height="28" rx="10" fill="#86efac"/>
+</svg>
